@@ -67,7 +67,7 @@ week — then a quieter week is fine to say plainly. Prioritize:
 - **User-facing features** — new pages, new data on existing pages, UX changes.
 - **Real bug fixes and performance/hardening work**, and any genuine "lesson learned" (a bug that
   revealed a wrong assumption, a fix that changed how something is cached or validated, etc).
-- **AI agent usage and improvements** — a new or changed Claude Code / Cursor skill, a new
+- **AI agent usage and improvements** — a new or changed AI agent skill, a new
   autonomous or scheduled routine, a change to what an agent is trusted to do unattended. Each
   source repo's portfolio story is partly about *how* it's built, so agent-workflow changes are
   people-relevant even when no app code moved — don't fold them into "CI/automation tooling" and
@@ -248,8 +248,8 @@ For each source repo in the "Repos covered" table, independently:
    in `danibsheehan/danibsheehan.github.io`).
 2. Read the actual current state of the source repo — not a diff, the live ground truth: its
    README/AGENTS.md description of what it does and how it's built, its CI/workflow config
-   (Dependabot auto-merge scope, required checks, scheduled workflows), and any Claude Code /
-   Cursor skills describing autonomous behavior.
+   (Dependabot auto-merge scope, required checks, scheduled workflows), and any AI agent
+   skills describing autonomous behavior.
 3. Compare claim by claim: does every sentence in the Pitch and Stack text, and every bullet in
    "Automation and AI" (including the ones collapsed behind the disclosure toggle), still hold?
    Flag anything wrong, outdated, or describing automation that no longer exists (or exists but

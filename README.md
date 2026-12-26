@@ -8,8 +8,10 @@ current state and corrects any Pitch / Stack / "Automation and AI" copy that's q
 since it was written; a third takes a short note from her about a new role, promotion, or notable
 engineering accomplishment and drafts an update to her Experience section; a fourth, also monthly,
 re-reads two further infrastructure repos (`dani-foundations`, `dani-actions`) plus this repo's
-own skills and corrects the Systems page wherever it's drifted from what those repos actually do.
-All four open a PR (never merge it) against `danibsheehan.github.io` to make the change.
+own skills and corrects the Systems page wherever it's drifted from what those repos actually do;
+a fifth, weekly, refreshes the data behind the Systems page's "recent activity" snapshot with each
+routine's most recent PRs. All five open a PR (never merge it) against `danibsheehan.github.io` to
+make the change.
 
 This repo holds no application code of its own — it exists so these skills have exactly one home
 instead of a duplicated copy inside each project repo they cover (see "Why a separate repo"
@@ -20,8 +22,7 @@ below).
 ### weekly-project-update
 
 [`.claude/skills/weekly-project-update/SKILL.md`](.claude/skills/weekly-project-update/SKILL.md)
-(`.cursor/skills` is a directory symlink to the same file — Claude Code and Cursor both read it).
-It documents, in order: how to gather a repo's past week of changes, how to filter for
+documents, in order: how to gather a repo's past week of changes, how to filter for
 people-relevant signal (skipping routine dependency bumps and doc-only churn), the voice the
 blurb should be written in (warm, punchy, human, dual-audience), when the portfolio page's Pitch
 or Stack card text also needs a rewrite, how to edit/PR the portfolio repo — one PR per source
@@ -107,3 +108,11 @@ every skill that writes to `danibsheehan.github.io` — including `systems-page-
 read-only sources, `dani-foundations` and `dani-actions` — lives in one canonical place instead of
 being split across repos. One home wins — this repo is that home, referenced (never duplicated)
 from each source repo's own README/AGENTS.md.
+
+## AI agent tooling
+
+This repo is worked in with Claude Code. Conventions live in [AGENTS.md](AGENTS.md) /
+[CLAUDE.md](CLAUDE.md). The skills that power the routines live in `.claude/skills/`; skills for
+working on the repo itself come from the
+[dani-foundations](https://github.com/danibsheehan/dani-foundations) marketplace's `foundations`
+plugin (see `.claude/settings.json`), namespaced `foundations:*`.
