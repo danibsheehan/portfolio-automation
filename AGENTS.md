@@ -47,7 +47,8 @@ The plugin's other skills cover application code, CI, and deploys, which this re
 These skills govern work on this repo's own files only. They do not apply to the PRs this repo's
 own skills open against `danibsheehan.github.io` — each of those skills fully specifies its own
 branch/PR mechanics (see each skill's own file and the README's
-[autonomy boundary](README.md#autonomy-boundary)).
+[autonomy boundary](README.md#autonomy-boundary)). Their branch names still follow
+`foundations:branch-naming`; each skill gives its exact prefix.
 
 ## Repos covered
 

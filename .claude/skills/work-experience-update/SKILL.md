@@ -109,7 +109,7 @@ Note the stable `id` lives on that `<li>` wrapper, not on the `<details>` elemen
 gh repo clone danibsheehan/danibsheehan.github.io /tmp/danibsheehan-site -- --depth 1
 ```
 
-Branch off `master` (e.g. `experience-update/<company-slug>`), edit only the relevant `#changelog`
+Branch off `master` (e.g. `docs/experience-update-<company-slug>`), edit only the relevant `#changelog`
 article(s) in `about/index.html` — nothing else in the file, nothing in `projects/index.html`.
 Open the PR with `gh pr create`, why-first description (what changed and why it's going on the
 site), noting in the description if a logo TODO is still outstanding.

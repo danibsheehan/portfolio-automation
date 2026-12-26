@@ -164,7 +164,7 @@ gh repo clone danibsheehan/danibsheehan.github.io /tmp/danibsheehan-site -- --de
 ```
 
 For each source repo that had people-relevant signal (step 2), branch off `master` fresh (a
-separate branch per source repo, e.g. `weekly-update/<source-repo-slug>`) and edit
+separate branch per source repo, e.g. `docs/weekly-update-<source-repo-slug>`) and edit
 `projects/index.html`:
 
 - Add or replace the "Recent updates" block inside that repo's `.specimen__card--updates` card
@@ -256,7 +256,8 @@ For each source repo in the "Repos covered" table, independently:
    now works differently).
 4. Nothing drifted for that repo → do nothing, no PR. Don't manufacture an audit finding just to
    have something to show for the pass.
-5. Something drifted → open one PR for that repo (same one-repo-one-PR, branch-per-repo
+5. Something drifted → open one PR for that repo, on a branch named
+   `docs/monthly-audit-<source-repo-slug>` (same one-repo-one-PR, branch-per-repo
    discipline as the weekly routine — never merge it) correcting only the specific stale
    claim(s)/bullet(s). Same rule as the weekly drift check: fix what's wrong, don't rewrite the
    whole section unless multiple things are simultaneously wrong.
