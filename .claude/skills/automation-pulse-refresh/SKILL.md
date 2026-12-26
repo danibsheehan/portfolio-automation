@@ -58,11 +58,19 @@ for that routine, newest first.
 1. For each routine, gather its most recent merged (or open, if not yet merged) PRs against
    `danibsheehan/danibsheehan.github.io` by branch-name prefix:
    ```bash
+   # Current prefixes
+   gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:docs/weekly-update-"
+   gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:docs/monthly-audit-"
+   gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:docs/experience-update-"
+   gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:docs/systems-audit-"
+
+   # Older PRs, opened before the prefixes were renamed
    gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:weekly-update/"
    gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:monthly-audit/"
    gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:experience-update/"
    gh pr list --repo danibsheehan/danibsheehan.github.io --state all --search "head:systems-audit/"
    ```
+   Combine each routine's current-prefix and older-prefix results before picking the newest.
    Take each result's `number`, `title`, `url`, and merge/creation date; sort newest first; keep
    the top 3 per routine.
 2. Rebuild `assets/data/automation-pulse.json` in place with the four `routines` entries above.
@@ -78,7 +86,7 @@ for that routine, newest first.
 gh pr create --repo danibsheehan/danibsheehan.github.io --title "..." --body "..."
 ```
 
-Single branch, single PR per run (e.g. `automation-pulse-refresh/<date>`) — this is one data
+Single branch, single PR per run (e.g. `chore/automation-pulse-refresh-<date>`) — this is one data
 file, not a per-repo or per-panel change. Why-first PR description: which routines' snapshots
 changed and why (new PRs since the last refresh). **Do not merge this PR.** Merging is always a
 manual, separate decision — this skill's job ends at opening it.

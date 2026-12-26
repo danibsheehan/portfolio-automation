@@ -58,7 +58,7 @@ For each panel in the table above, independently:
 4. Nothing drifted for that panel → do nothing, no PR. Don't manufacture an audit finding just to
    have something to show for the pass.
 5. Something drifted → branch off `master` fresh (a separate branch per panel with signal, e.g.
-   `systems-audit/<panel-id>`) and open one PR for that panel, correcting only the specific stale
+   `docs/systems-audit-<panel-id>`) and open one PR for that panel, correcting only the specific stale
    claim(s) — don't rewrite the panel wholesale unless multiple things are simultaneously wrong,
    and don't touch a panel with nothing wrong just because another panel needed a fix.
 
