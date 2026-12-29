@@ -1,16 +1,16 @@
 ---
 name: work-experience-update
 description: >-
-  Takes a short note from Danielle about a new role, promotion, or notable
-  engineering accomplishment (2016-onward professional experience only) and
-  opens (never merges) a PR against danibsheehan/danibsheehan.github.io
-  updating the #changelog section of about/index.html. Invokable any
-  time she has an update, or in response to the monthly nudge routine's push
-  notification. Use when Danielle gives a short update about her job/career
-  and wants the portfolio site's Experience section refreshed.
+  Checks in with Danielle about career updates (new roles, promotions, wins,
+  talks, published posts, courses or certifications, coaching milestones; 2016
+  onward), drafts the wording with her in chat, and once she approves it opens
+  (never merges) one PR against danibsheehan/danibsheehan.github.io updating
+  about/index.html: the #changelog job cards, plus the intro and stats when an
+  update affects them. Use for the monthly check-in, or any time Danielle
+  shares a career update for her portfolio site.
 ---
 
-# Work experience update (Danielle's note → portfolio)
+# Work experience update (career check-in → portfolio)
 
 `danibsheehan/danibsheehan.github.io` has an `about/index.html` with a `#changelog` section — a
 changelog-styled `<ol class="experience-timeline" id="experience-story-rail-list">` of
@@ -19,44 +19,92 @@ progresses. Each entry is an `<details class="experience-card experience">`: a `
 class="experience__summary">` holding the logo, version, company, position, and dates, followed
 by an `<div class="experience__description">` made of one or more `.changelog-group` blocks
 (`changelog-label--added` / `changelog-label--changed` / `changelog-label--fixed` /
-`changelog-label--notes`, each with a `<ul class="prose-list">` of bullets). This skill takes a
-short note from her and opens a PR updating that section. It never merges the PR it opens — see
-this repo's [`README.md`](../../../README.md#autonomy-boundary) for the full autonomy boundary
-this skill operates under.
+`changelog-label--notes`, each with a `<ul class="prose-list">` of bullets). This skill asks her
+what's new, agrees the exact wording with her in chat, and then opens a PR. It never merges the PR
+it opens — see this repo's [`README.md`](../../../README.md#autonomy-boundary) for the full
+autonomy boundary this skill operates under.
 
 This is a different target than [`weekly-project-update`](../weekly-project-update/SKILL.md),
-which only touches `projects/index.html`. This skill only touches `about/index.html`'s
-`#changelog` article(s) — never `projects/index.html`, never any other section of `about/index.html`
-or of `index.html`.
+which only touches `projects/index.html`. This skill only touches three parts of
+`about/index.html`: the `#changelog` cards, the intro (`.page-intro__lede`) and the stats
+(`#stats`). It never touches `projects/index.html`, `index.html` or anything else on the About
+page.
 
 ## Scope filter
 
-Only engineering work experience from 2016 onward qualifies — matching the three roles already on
-the site (Perceptyx, CultureIQ, Forbes, all 2016+). The changelog also has a pre-existing
-"Foundations" entry (`v0.1.0`, 2013–2016) that predates this scope — it's already correctly out
-of bounds and not an example to follow. If Danielle's note describes something outside scope
-(pre-2016 experience, a non-engineering role), stop and say so plainly rather than drafting
-anything.
+Cover career updates from 2016 onward:
+
+- a new role or company, a promotion, or a change in title or team
+- career wins and launches
+- milestones in coaching her engineers
+- talks and published blog posts
+- courses and certifications
+
+The changelog also has an older "Foundations" entry (2013–2016) that predates this scope; it's not
+an example to follow. If an update is from before 2016, say so plainly rather than drafting
+anything. Danielle's resume and LinkedIn are managed separately: never edit them or draft for them.
+
+## Privacy
+
+The site is public, and so are PRs' text and this repo. Keep these out of the site, the branch
+name, the commits and the PR text unless they've been publicly announced:
+
+- employee names
+- unreleased products
+- metrics
+- clients
+
+Team names and approximate team size are fine. Describe coaching milestones without details that
+could identify someone, such as a person's title, start date or circumstances. If it isn't clear
+whether something has been announced, ask Danielle.
 
 ## Order of work
 
-### 1. Take the note as-is
+### 1. Ask what's new
 
-The input is whatever short note Danielle gives — a new role, a promotion, a notable
-accomplishment. No fetching, no LinkedIn access, no research beyond what she says. Don't ask her
-to write more than a sentence or two; this skill's job is to expand a short note into a properly
-voiced card, not to demand a full write-up.
+In the monthly check-in, post this checklist and wait for her reply. Don't read any repo, site or
+document first: the run is unattended, and a permission prompt would hold up the questions.
 
-### 2. Classify the note
+1. Any change to your role, title or teams?
+2. Any wins or launches?
+3. Any milestones in coaching your engineers?
+4. Any talks or published posts?
+5. Any courses or certifications?
+6. Anything else worth recording?
+
+The scheduled task's prompt carries a copy of this checklist, so change both together. If Danielle
+starts the skill herself with an update already in hand, skip the checklist and go to step 1a.
+
+If she doesn't reply, do nothing.
+
+### 1a. Follow up, once
+
+After she replies, read the live state of `about/index.html` on `master` and the private career
+log (see "Career log" below). Then send at most one round of follow-up questions, covering only:
+
+- held items in the log: has any of them been publicly announced since?
+- details the draft needs, such as the outcome, scope or date
+- anything the Privacy section makes unclear
+- a time-based stat that looks out of date, such as years in software
+
+Work only from what she says; don't research beyond it. If she has nothing new, still ask about
+any held items. If there are none, or none can be published, stop there with no draft and no PR.
+
+### 2. Decide where each update goes
 
 - **New role at a new company** → a new `<li class="experience-timeline__item" id="<company-
   slug>">` containing a new `experience-card`, inserted at the top of `#experience-story-rail-
   list`.
-- **Update to an existing role** (promotion, expanded scope, extended dates) → update that
-  card's `experience__dates` if applicable, and append a new `.changelog-group` to its
-  `experience__description` (or new bullets to the single most-fitting existing group — judgment
-  call based on what the note describes) rather than editing or replacing prior bullets. The card
-  stays where it is; it does not move.
+- **Update to an existing role** (promotion, expanded scope, win, coaching milestone, extended
+  dates) → update that card's `experience__dates` if applicable, and append a new
+  `.changelog-group` to its `experience__description` (or new bullets to the single most-fitting
+  existing group — judgment call based on what the update describes) rather than editing or
+  replacing prior bullets. The card stays where it is; it does not move.
+- **Talk, published post, course or certification** → a bullet under **Notes** on her current
+  job's card. If it's independent of that job, the bullet says so, so it doesn't read as work done
+  for that company.
+- **Intro and stats** → change these only when an approved update makes them wrong or incomplete,
+  or when she confirms that a time-based stat is out of date.
 
 ### 2a. New company logo
 
@@ -70,10 +118,13 @@ same turn and in the PR description, but never let it block opening the PR.
 ### 2b. Version number
 
 A new company's card gets the next `experience__version` up from whatever's currently highest on
-the page (e.g. if the newest existing card is `v3.0.0`, the new one is `v4.0.0`). An update to an
-existing role never changes that role's version.
+the page (e.g. `v3.0.0` would be followed by `v4.0.0`). An update to an existing role never changes
+that role's version.
 
-### 3. Draft the card content
+### 3. Draft the content
+
+The intro is written in the first person; match its existing voice. Everything below is about the
+job cards.
 
 Third-person, terse, resume-bullet-fragment voice matching the existing cards' tone — no "I",
 concrete outcomes, team sizes, named initiatives, past-tense verb leading each bullet (e.g.
@@ -82,12 +133,13 @@ full-stack team across React/TypeScript, Vue/TypeScript, Go, and AWS — two tea
 total"). Warm but factual, not marketing copy.
 
 Group bullets into `.changelog-group` blocks by judgment, not a fixed template — not every group
-needs to be populated for a short note:
+needs to be populated for a short update:
 
 - **Added** (`changelog-label--added`) — new ownership, initiatives, or products started.
 - **Changed** (`changelog-label--changed`) — scope, team, or role shifts.
 - **Fixed** (`changelog-label--fixed`) — stabilization, process fixes, mentoring outcomes.
-- **Notes** (`changelog-label--notes`, optional) — talks, press, external links.
+- **Notes** (`changelog-label--notes`, optional) — talks, posts, courses, certifications, press,
+  external links.
 
 Reuse the existing `experience-card` / `experience__company` / `experience__position` /
 `experience__dates` / `experience__description` / `changelog-group` / `changelog-label` /
@@ -97,44 +149,77 @@ anything new.
 ### 4. Placement
 
 The `experience-story-rail-list` list (id on the `<ol class="experience-timeline">`) is
-newest-first, expressed via descending `experience__version` (current order: Perceptyx `v3.0.0`
-2021–2026, CultureIQ `v2.0.0` 2020–2021, Forbes `v1.0.0` 2016–2019). A new role's card goes at the
-top of that list with the next version up (see step 2b). An update to an existing role edits that
-card's `<li class="experience-timeline__item" id="<company-slug>">` in place; it does not move.
-Note the stable `id` lives on that `<li>` wrapper, not on the `<details>` element inside it.
+newest-first, expressed via descending `experience__version`. Always read the current roles, order
+and versions from the page itself. A new role's card goes at the top of that list with the next
+version up (see step 2b). An update to an existing role edits that card's `<li
+class="experience-timeline__item" id="<company-slug>">` in place; it does not move. Note the stable
+`id` lives on that `<li>` wrapper, not on the `<details>` element inside it.
+
+### 4a. Get approval in chat
+
+Show Danielle the exact final wording and where each piece goes (which card and group, or the
+intro or a stat, with the current text beside any text being replaced). Revise as many times as she
+likes. Don't create a branch or open a PR until she approves the final wording. This applies to
+updates she starts herself too. Approving the wording is not approval to merge.
 
 ### 5. Branch, edit, PR
 
+First check for an open PR from an earlier check-in (branch prefix `docs/experience-update-`). If
+there is one, ask Danielle whether to update it or open a new one.
+
+Days may have passed since step 1a, so start from a fresh copy:
+
 ```bash
-gh repo clone danibsheehan/danibsheehan.github.io /tmp/danibsheehan-site -- --depth 1
+gh repo clone danibsheehan/danibsheehan.github.io "$(mktemp -d)/danibsheehan-site" -- --depth 1
 ```
 
-Branch off `master` (e.g. `docs/experience-update-<company-slug>`), edit only the relevant `#changelog`
-article(s) in `about/index.html` — nothing else in the file, nothing in `projects/index.html`.
-Open the PR with `gh pr create`, why-first description (what changed and why it's going on the
-site), noting in the description if a logo TODO is still outstanding.
+If the approved wording no longer fits because the page has changed since, go back to step 4a.
+
+Branch off `master` as `docs/experience-update-<company-slug>-<YYYY-MM>`. Keep the
+`docs/experience-update-` prefix: `automation-pulse-refresh` finds these PRs by it. Make exactly
+the approved edits in `about/index.html` and nothing else. Open one PR per check-in with
+`gh pr create` (or the equivalent GitHub tools if `gh` is unavailable), with a why-first
+description (what changed and why it's going on the site), noting if a logo TODO is still
+outstanding.
 
 ### 6. Never merge
 
 Same as every other skill in this repo: opening a PR doesn't ship anything, a person still
 reviews the diff. **Do not merge or approve the PR.** That decision is always manual.
 
+## Career log
+
+A private Google Doc in Danielle's Drive titled "Career Log" keeps track of items between
+check-ins. Never link to it or quote it in this repo, the site or a PR.
+
+- Create it at the first check-in that has something to record. Search for the title first, so
+  there's only ever one. Never share it.
+- Add one entry per item, with the date, a short summary and a status: **published** (with the PR
+  link), **held** (can't be public yet) or **skipped** (she chose not to publish it).
+- Describe held items in general terms, with no names, clients or figures. The doc is in her
+  personal Drive, not her employer's.
+- When a held item is published or dropped, update its status instead of adding a second entry.
+- Update the log after the PR is open, or straight away if there's no PR.
+- If Drive isn't available, tell her and carry on. The log never blocks a PR.
+
 ## Anti-patterns
 
 - Touching `projects/index.html` — that's `weekly-project-update`'s territory, not this skill's.
-- Drafting a card for pre-2016 or non-engineering experience.
+- Creating a branch or PR before Danielle approves the final wording.
+- Publishing anything the Privacy section rules out, or guessing that it has been announced.
+- Drafting anything for pre-2016 experience, or for her resume or LinkedIn.
 - Fabricating or guessing a Cloudinary logo URL instead of leaving the TODO comment and asking.
 - Blocking card drafting on the logo being supplied.
 - Merging or approving the PR, or leaving it in a state that looks pre-approved.
-- Inventing or embellishing accomplishments beyond what Danielle's note actually said.
-- Reordering or editing any existing card beyond what the note calls for.
-- Mutating or replacing an existing role's prior `changelog-group` bullets when the note is really
-  an *update* to that role — append a new group or new bullets instead (step 2).
+- Inventing or embellishing accomplishments beyond what Danielle actually said.
+- Reordering or editing any existing card beyond the approved wording.
+- Mutating or replacing an existing role's prior `changelog-group` bullets when it's really an
+  *update* to that role — append a new group or new bullets instead (step 2).
 
 ## Reference
 
-- Target section: `about/index.html`'s `#changelog` in `danibsheehan/danibsheehan.github.io` —
-  the `experience-story-rail-list` list of `experience-timeline__item` entries, each an
-  `experience-card` with `changelog-group` bullets.
+- Target: `about/index.html` in `danibsheehan/danibsheehan.github.io` — the
+  `experience-story-rail-list` list of `experience-timeline__item` entries in `#changelog`, plus
+  `.page-intro__lede` and `#stats`.
 - Autonomy boundary: this repo's [`README.md`](../../../README.md#autonomy-boundary) — "opens,
   never merges" is the guardrail for this skill too.
