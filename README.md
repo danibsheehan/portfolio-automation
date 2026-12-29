@@ -57,8 +57,9 @@ wording with her in chat. Once she approves it, it opens one PR against `danibsh
 `projects/index.html`). Most updates go in the `#changelog` section, where each role is a card
 grouped into Added/Changed/Fixed/Notes bullets; the page's intro and stats change only when an
 update affects them. Items that can't be public yet are kept in a private log and raised again at
-the next check-in. Scoped to career updates from 2016 onward. It runs as a monthly check-in, and
-she can also start it any time she has something to report (see "Autonomy boundary" below).
+the next check-in. Scoped to her current role and any future one; past roles' cards are left alone.
+It runs as a monthly check-in, and she can also start it any time she has something to report (see
+"Autonomy boundary" below).
 
 ### systems-page-audit
 
@@ -94,7 +95,7 @@ manual, per-PR decision, always.
 |---|---|---|---|
 | `weekly-project-update` | Scheduled cloud routine ("Weekly portfolio update") runs every Monday, cloning this repo plus the four source repos and following the skill step by step | `danibsheehan.github.io`'s `projects/index.html` — only the section belonging to the source repo the update came from | Opens one PR per source repo with signal that week; never merges — a person reviews and merges by hand |
 | `weekly-project-update` (monthly accuracy audit) | A separate scheduled cloud routine ("Monthly portfolio accuracy audit") runs monthly, cloning this repo plus the four source repos and following the same skill's "Monthly accuracy audit" section | `danibsheehan.github.io`'s `projects/index.html` — only the Pitch / Stack / "Automation and AI" copy for a repo where a claim has drifted from that repo's actual current state | Opens a correction PR only where something has actually drifted; a quiet audit opens nothing; never merges — a person reviews and merges by hand |
-| `work-experience-update` | A scheduled routine ("Monthly portfolio work-experience checkin") asks Danielle what's new each month and waits for her reply; she can also start it herself whenever she has something to report | `danibsheehan.github.io`'s `about/index.html` — the `#changelog` section, plus the intro and stats when an update affects them; never `projects/index.html`. Also a private career log in her Google Drive | Opens no PR until she approves the exact wording in chat, then one PR per check-in; never merges — a person reviews and merges by hand |
+| `work-experience-update` | A scheduled routine ("Monthly portfolio work-experience checkin") asks Danielle what's new each month and waits for her reply; she can also start it herself whenever she has something to report | `danibsheehan.github.io`'s `about/index.html` — the current or a new role's card in the `#changelog` section, plus the intro and stats when an update affects them; never `projects/index.html`. Also a private career log in her Google Drive | Opens no PR until she approves the exact wording in chat, then one PR per check-in; never merges — a person reviews and merges by hand |
 | `systems-page-audit` | A separate scheduled cloud routine ("Monthly systems-page audit") runs monthly, cloning this repo plus `dani-foundations` and `dani-actions` (all read-only) and following the skill step by step | `danibsheehan.github.io`'s `systems/index.html` — only the panel(s) where a claim has drifted from that panel's actual source of truth | Opens a correction PR only where something has actually drifted, one per panel; a quiet audit opens nothing; never merges — a person reviews and merges by hand |
 | `automation-pulse-refresh` | A separate scheduled cloud routine ("Weekly automation-pulse refresh") runs weekly, cloning this repo plus `danibsheehan.github.io` (no project-repo checkouts needed) and following the skill step by step | `danibsheehan.github.io`'s `assets/data/automation-pulse.json` only — never any page's prose | Opens one PR per run with refreshed PR metadata; never merges — a person reviews and merges by hand |
 

@@ -1,13 +1,14 @@
 ---
 name: work-experience-update
 description: >-
-  Checks in with Danielle about career updates (new roles, promotions, wins,
-  talks, published posts, courses or certifications, coaching milestones; 2016
-  onward), drafts the wording with her in chat, and once she approves it opens
-  (never merges) one PR against danibsheehan/danibsheehan.github.io updating
-  about/index.html: the #changelog job cards, plus the intro and stats when an
-  update affects them. Use for the monthly check-in, or any time Danielle
-  shares a career update for her portfolio site.
+  Checks in with Danielle about career updates in her current role or a new
+  one, never past roles: promotions, wins, talks, published posts, courses or
+  certifications, coaching milestones. Drafts the wording with her in chat, and
+  once she approves it opens (never merges) one PR against
+  danibsheehan/danibsheehan.github.io updating about/index.html: the #changelog
+  job cards, plus the intro and stats when an update affects them. Use for the
+  monthly check-in, or any time Danielle shares a career update for her
+  portfolio site.
 ---
 
 # Work experience update (career check-in → portfolio)
@@ -32,7 +33,7 @@ page.
 
 ## Scope filter
 
-Cover career updates from 2016 onward:
+Cover career updates in Danielle's current role (the card whose dates say "present") or a new one:
 
 - a new role or company, a promotion, or a change in title or team
 - career wins and launches
@@ -40,9 +41,11 @@ Cover career updates from 2016 onward:
 - talks and published blog posts
 - courses and certifications
 
-The changelog also has an older "Foundations" entry (2013–2016) that predates this scope; it's not
-an example to follow. If an update is from before 2016, say so plainly rather than drafting
-anything. Danielle's resume and LinkedIn are managed separately: never edit them or draft for them.
+Past roles are finished: don't ask about them, suggest changes to them or edit their cards. If an
+update is about a past role, say it's out of scope rather than drafting anything. The one exception
+is closing out the current job's card when she moves to a new company (step 2).
+
+Danielle's resume and LinkedIn are managed separately: never edit them or draft for them.
 
 ## Privacy
 
@@ -99,8 +102,8 @@ any held items. If there are none, or none can be published, stop there with no 
   that with the end year, and remove the `open` attribute from its `<details>` so only the newest
   card starts expanded. Confirm the end year with Danielle if she hasn't given it, and leave the
   dates alone if she's staying in that job too.
-- **Update to an existing role** (promotion, expanded scope, win, coaching milestone, extended
-  dates) → update that card's `experience__dates` if applicable, and append a new
+- **Update to the current role** (promotion, expanded scope, win, coaching milestone) → update that
+  card's `experience__position` if her title changed, and append a new
   `.changelog-group` to its `experience__description` (or new bullets to the single most-fitting
   existing group — judgment call based on what the update describes) rather than editing or
   replacing prior bullets. The card stays where it is; it does not move.
@@ -122,8 +125,8 @@ same turn and in the PR description, but never let it block opening the PR.
 ### 2b. Version number
 
 A new company's card gets the next `experience__version` up from whatever's currently highest on
-the page (e.g. `v3.0.0` would be followed by `v4.0.0`). An update to an existing role never changes
-that role's version.
+the page (e.g. `v3.0.0` would be followed by `v4.0.0`). An update to the current role never
+changes its version.
 
 ### 3. Draft the content
 
@@ -155,7 +158,7 @@ anything new.
 The `experience-story-rail-list` list (id on the `<ol class="experience-timeline">`) is
 newest-first, expressed via descending `experience__version`. Always read the current roles, order
 and versions from the page itself. A new role's card goes at the top of that list with the next
-version up (see step 2b). An update to an existing role edits that card's `<li
+version up (see step 2b). An update to the current role edits that card's `<li
 class="experience-timeline__item" id="<company-slug>">` in place; it does not move. Note the stable
 `id` lives on that `<li>` wrapper, not on the `<details>` element inside it.
 
@@ -211,14 +214,14 @@ check-ins. Never link to it or quote it in this repo, the site or a PR.
 - Touching `projects/index.html` — that's `weekly-project-update`'s territory, not this skill's.
 - Creating a branch or PR before Danielle approves the final wording.
 - Publishing anything the Privacy section rules out, or guessing that it has been announced.
-- Drafting anything for pre-2016 experience, or for her resume or LinkedIn.
+- Drafting or editing anything for a past role, or for her resume or LinkedIn.
 - Fabricating or guessing a Cloudinary logo URL instead of leaving the TODO comment and asking.
 - Blocking card drafting on the logo being supplied.
 - Merging or approving the PR, or leaving it in a state that looks pre-approved.
 - Inventing or embellishing accomplishments beyond what Danielle actually said.
 - Reordering or editing any existing card beyond the approved wording and, for a new company, closing
   out the previous job's card (step 2).
-- Mutating or replacing an existing role's prior `changelog-group` bullets when it's really an
+- Mutating or replacing the current role's prior `changelog-group` bullets when it's really an
   *update* to that role — append a new group or new bullets instead (step 2).
 
 ## Reference
