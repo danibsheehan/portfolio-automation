@@ -95,6 +95,10 @@ any held items. If there are none, or none can be published, stop there with no 
 - **New role at a new company** → a new `<li class="experience-timeline__item" id="<company-
   slug>">` containing a new `experience-card`, inserted at the top of `#experience-story-rail-
   list`.
+  Then close out the previous job's card: if its `experience__dates` still says "present", replace
+  that with the end year, and remove the `open` attribute from its `<details>` so only the newest
+  card starts expanded. Confirm the end year with Danielle if she hasn't given it, and leave the
+  dates alone if she's staying in that job too.
 - **Update to an existing role** (promotion, expanded scope, win, coaching milestone, extended
   dates) → update that card's `experience__dates` if applicable, and append a new
   `.changelog-group` to its `experience__description` (or new bullets to the single most-fitting
@@ -212,7 +216,8 @@ check-ins. Never link to it or quote it in this repo, the site or a PR.
 - Blocking card drafting on the logo being supplied.
 - Merging or approving the PR, or leaving it in a state that looks pre-approved.
 - Inventing or embellishing accomplishments beyond what Danielle actually said.
-- Reordering or editing any existing card beyond the approved wording.
+- Reordering or editing any existing card beyond the approved wording and, for a new company, closing
+  out the previous job's card (step 2).
 - Mutating or replacing an existing role's prior `changelog-group` bullets when it's really an
   *update* to that role — append a new group or new bullets instead (step 2).
 
